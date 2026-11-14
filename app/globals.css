@@ -429,7 +429,7 @@ a:focus-visible {
   --c: #afc3df;
   --angle: 2deg;
 }
-.project.skillx {
+.project.noteesta {
   --c: #e9d573;
   --angle: 1.5deg;
 }
@@ -1745,13 +1745,13 @@ summary:focus-visible {
 .project.unmute {
   --c: #edb6bd;
   --angle: -2.7deg;
+  margin-top: 34px;
 }
 .project.rag {
   --c: #b4cae6;
   --angle: 2.5deg;
-  margin-top: 34px;
 }
-.project.skillx {
+.project.noteesta {
   --c: #eed97f;
   --angle: 1.5deg;
 }
@@ -2549,7 +2549,7 @@ summary:focus-visible {
     min-height: 0;
     padding: 26px 26px 35px;
   }
-  .project.rag,
+  .project.unmute,
   .project.automation {
     margin-top: 0;
   }

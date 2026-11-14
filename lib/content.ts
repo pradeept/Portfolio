@@ -1,7 +1,7 @@
 export type Repository = { label: string; href: string };
 
 export type Project = {
-  id: 'unmute' | 'rag' | 'skillx' | 'automation';
+  id: 'noteesta' | 'unmute' | 'rag' | 'automation';
   label: string;
   stamp: string;
   title: string;
@@ -14,8 +14,19 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: 'noteesta',
+    label: '01 / Learning × AI',
+    stamp: 'a little less cramming',
+    title: 'Noteesta',
+    description:
+      'Turns recordings and documents into study notes, practice questions, and chat grounded in your sources. Bring your own AI model.',
+    stack: 'Next.js · FastAPI · LangChain',
+    href: 'https://github.com/pradeept/noteesta',
+    action: 'Explore',
+  },
+  {
     id: 'unmute',
-    label: '01 / Language × care',
+    label: '02 / Language × care',
     stamp: 'a little more human',
     title: 'Unmute',
     description:
@@ -26,7 +37,7 @@ export const projects: Project[] = [
   },
   {
     id: 'rag',
-    label: '02 / Documents × AI',
+    label: '03 / Documents × AI',
     stamp: 'follow the question',
     title: 'RAGloma',
     description:
@@ -34,16 +45,6 @@ export const projects: Project[] = [
     stack: 'LangChain · Ollama · Pinecone',
     href: 'https://github.com/pradeept/RAGloma',
     action: 'Explore',
-  },
-  {
-    id: 'skillx',
-    label: '03 / Community × real time',
-    stamp: 'still on the workbench',
-    title: 'SkillX',
-    description:
-      'A peer-to-peer skill exchange with video, notifications, and credits. Learning goes both ways.',
-    stack: 'Node.js · WebRTC · PostgreSQL',
-    action: 'In progress',
   },
   {
     id: 'automation',

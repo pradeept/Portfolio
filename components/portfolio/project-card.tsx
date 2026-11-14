@@ -48,29 +48,17 @@ function ProjectArt({ id }: { id: Project['id'] }) {
         <path fill="none" d="m395 18 7-9m2 22 14-2m-28 70 4 8" />
       </svg>
     );
-  if (id === 'skillx')
+  if (id === 'noteesta')
     return (
       <svg {...props}>
-        <circle className="wash" cx="84" cy="58" r="38" />
-        <circle className="wash" cx="334" cy="58" r="38" />
-        <text x="54" y="65">
-          I know
+        <rect className="wash" x="30" y="18" width="112" height="78" rx="5" />
+        <path fill="none" d="M49 18v78m-25-60h13m-13 19h13m-13 19h13M65 37h57M65 52h44M65 67h51" />
+        <path className="accent" fill="none" d="M163 58h69m-12-12 12 12-12 12" />
+        <rect className="wash" x="254" y="23" width="143" height="69" rx="6" />
+        <text x="272" y="53">
+          got it.
         </text>
-        <text x="305" y="65">
-          you do
-        </text>
-        <path
-          className="accent"
-          fill="none"
-          d="M141 42q72-40 139 0m-12-15 12 15-19 2M281 79q-69 37-139 0m13 17-13-17 19 1"
-        />
-        <text className="small" x="164" y="64">
-          SKILLS
-        </text>
-        <path fill="none" d="M208 60h16m-12-4-4 4 4 4m8-8 4 4-4 4" strokeWidth="1" />
-        <text className="small" x="232" y="64">
-          SKILLS
-        </text>
+        <path className="accent" fill="none" d="m274 72 5 5 9-12m12 6h72" />
       </svg>
     );
   return (
