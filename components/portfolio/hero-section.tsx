@@ -47,7 +47,7 @@ export function HeroSection() {
                 destination: '#work',
               })}
             >
-              Follow the curiosity <DoodleArrow direction="down" />
+              Explore my projects <DoodleArrow direction="down" />
             </a>
             <a
               href="#contact"

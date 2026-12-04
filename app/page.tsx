@@ -1,3 +1,4 @@
+import { DiscoveryProvider } from '@/components/interactive/discovery-provider';
 import { Suspense } from 'react';
 import { MotionEffects } from '@/components/interactive/motion-effects';
 import { Navbar } from '@/components/portfolio/navbar';
@@ -13,7 +14,7 @@ export const revalidate = 3600;
 
 export default function Home() {
   return (
-    <>
+    <DiscoveryProvider>
       <a className="skip" href="#top">
         Skip to content
       </a>
@@ -30,6 +31,6 @@ export default function Home() {
         <AuthorsNote />
         <ContactSection />
       </main>
-    </>
+    </DiscoveryProvider>
   );
 }

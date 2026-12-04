@@ -1,6 +1,8 @@
+import { CollectorPostcard } from '@/components/interactive/collector-postcard';
 import { DoodleArrow, DoodleSpark } from '@/components/ui/doodles';
 import { ContactLinks } from '@/components/portfolio/contact-links';
 import { analyticsAttributes } from '@/lib/analytics';
+import { konamiCode, konamiKeys } from '@/lib/konami';
 
 export function ContactSection() {
   return (
@@ -26,6 +28,7 @@ export function ContactSection() {
         <footer className="footer mono">
           <span>© 2026 Pradeep Tarakar / still collecting tabs</span>
           <div>
+            <CollectorPostcard />
             <a
               href="mailto:hey@pradeept.dev"
               {...analyticsAttributes('contact_clicked', {
@@ -58,6 +61,19 @@ export function ContactSection() {
               Back to top <DoodleArrow direction="up" />
             </a>
           </div>
+          <figure className="arcade-doodle">
+            <figcaption>
+              <DoodleArrow direction="down-left" /> An arcade secret… (type the keys)
+            </figcaption>
+            <span className="arcade-keycaps" aria-hidden="true">
+              {konamiCode.map((key, index) => (
+                <kbd key={`${key}-${index}`}>{konamiKeys[key].glyph}</kbd>
+              ))}
+            </span>
+            <span className="sr-only">
+              {konamiCode.map((key) => konamiKeys[key].label).join(', ')}
+            </span>
+          </figure>
         </footer>
       </div>
     </section>

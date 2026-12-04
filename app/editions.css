@@ -1,0 +1,288 @@
+:root {
+  --sheet: #faf5e7;
+  --soft-ink: #62584d;
+  --paper-border: #9c8e77;
+  --focus: var(--red);
+}
+
+.edition-switch {
+  --flame-scale: 1;
+  display: inline-flex;
+  align-items: flex-start;
+  min-width: 44px;
+  min-height: 53px;
+  cursor: pointer;
+}
+
+.edition-arrow {
+  width: 31px;
+  height: 25px;
+  flex: none;
+  align-self: flex-end;
+  margin: 0 2px 8px -3px;
+  color: var(--red);
+}
+
+.edition-switch .edition-hint {
+  color: var(--soft-ink);
+  align-self: flex-end;
+  margin-bottom: 4px;
+  font: 700 17px/1 var(--hand);
+  white-space: nowrap;
+}
+
+.edition-action-midnight,
+[data-edition='midnight'] .edition-action-day {
+  visibility: hidden;
+}
+
+[data-edition='midnight'] .edition-action-midnight {
+  visibility: visible;
+}
+
+.edition-switch .diya-flame {
+  transform: scale(var(--flame-scale));
+  transform-origin: 33px 31px;
+  transition:
+    transform 0.18s ease,
+    fill 0.18s ease;
+}
+
+.edition-switch:is(:hover, :focus-visible) .diya-flame {
+  transform: rotate(8deg) scale(calc(var(--flame-scale) * 1.08));
+}
+
+:root[data-edition='midnight'] {
+  color-scheme: dark;
+  --paper: #24211f;
+  --sheet: #302b27;
+  --ink: #f6ecd9;
+  --soft-ink: #d7c8b3;
+  --paper-border: #a99b88;
+  --red: #efac6a;
+  --focus: #ffc987;
+  --pink: #542f36;
+  --blue: #30445a;
+  --yellow: #524121;
+  --mint: #304b42;
+  --teal: #1d3435;
+  --lilac: #483956;
+  --grid-line: #eadabd12;
+  --diya-ink: #f6ecd9;
+  --diya-bowl: #965342;
+}
+
+[data-edition='midnight'] body {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+}
+
+[data-edition='midnight'] .edition-switch {
+  --flame-scale: 0.6;
+}
+
+[data-edition='midnight'] .edition-switch .diya-flame {
+  fill: #edaa62;
+}
+
+[data-edition='midnight'] :is(a, button, summary):focus-visible {
+  outline-color: var(--focus);
+}
+
+[data-edition='midnight'] :is(.top nav a, .menu-paper nav a):nth-child(5) {
+  background: var(--lilac);
+}
+
+[data-edition='midnight']
+  :is(
+    .top,
+    .top nav a,
+    .hero-links a,
+    .board-base,
+    .blue-scrap,
+    .portrait,
+    .shuffle-button,
+    .project,
+    .security,
+    .security-network,
+    .security-web,
+    .try-card,
+    .trace-step,
+    .vuln-tags span,
+    .writing,
+    .writing-card,
+    .paper-card,
+    .postcard,
+    .about,
+    .footer
+  ) {
+  border-color: var(--paper-border);
+}
+
+[data-edition='midnight']
+  :is(
+    .portrait,
+    .shuffle-button,
+    .security-network,
+    .security-network p,
+    .writing-feature,
+    .paper-card,
+    .paper-await,
+    .jobs,
+    .postcard,
+    .automation-links > a,
+    .automation-pair,
+    .contact-x
+  ) {
+  background-color: var(--sheet);
+}
+
+[data-edition='midnight'] .shuffle-button:hover {
+  background-color: var(--yellow);
+}
+
+[data-edition='midnight'] :is(.board-base, .writing, .about) {
+  background-color: var(--paper);
+}
+
+[data-edition='midnight'] :is(.security, .trace-step, .trace-step:nth-child(3), .postage) {
+  background-color: var(--mint);
+}
+
+[data-edition='midnight'] :is(.security-web, .vuln-tags span) {
+  background-color: var(--pink);
+}
+
+[data-edition='midnight'] :is(.trace-step:nth-child(2), .paper-note) {
+  background-color: var(--yellow);
+}
+
+[data-edition='midnight']
+  :is(
+    .blue-scrap span,
+    .section-head > p,
+    .project-art,
+    .project .project-caption,
+    .paper-card .mono,
+    .paper-card .authors,
+    .paper-note span,
+    .board-mark.two
+  ) {
+  color: var(--soft-ink);
+}
+
+[data-edition='midnight'] .paper-await {
+  color: var(--soft-ink) !important;
+}
+
+[data-edition='midnight'] .project.unmute {
+  --c: var(--pink);
+}
+[data-edition='midnight'] .project.rag {
+  --c: var(--blue);
+}
+[data-edition='midnight'] .project.noteesta {
+  --c: var(--yellow);
+}
+[data-edition='midnight'] .project.automation {
+  --c: var(--mint);
+}
+
+[data-edition='midnight'] .project-art .wash {
+  fill: color-mix(in srgb, var(--c) 55%, var(--paper));
+}
+
+[data-edition='midnight'] .project :is(.tiny-stamp, footer) {
+  border-color: color-mix(in srgb, var(--soft-ink) 42%, transparent);
+}
+
+[data-edition='midnight']
+  :is(.tape-strip b, .paper-section .section-head h2 em, .shelf-foot .scribble) {
+  color: var(--red);
+}
+
+[data-edition='midnight'] .postage {
+  border-color: var(--sheet);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edition-switch .diya-flame {
+    transition: none;
+  }
+}
+
+:root[data-retro='true'] {
+  --paper: #e5e8c8;
+  --sheet: #f2f2d9;
+  --ink: #263829;
+  --soft-ink: #455647;
+  --paper-border: #66775b;
+  --pink: #c2d3a7;
+  --blue: #d4dfb8;
+  --mint: #b4c997;
+  --yellow: #dce2a7;
+  --teal: #293f32;
+  --red: #425735;
+}
+
+:root[data-edition='midnight'][data-retro='true'] {
+  --paper: #202a24;
+  --sheet: #29372e;
+  --ink: #eff4d0;
+  --soft-ink: #c6d7b6;
+  --paper-border: #92a77b;
+  --pink: #384d37;
+  --blue: #324636;
+  --mint: #3a503a;
+  --yellow: #495531;
+  --teal: #23372a;
+  --red: #beda99;
+  --focus: #d9ebad;
+}
+
+[data-retro='true'] :is(.project, .writing-card, .paper-card, .connect-card, .jobs, .menu-paper) {
+  border-radius: 0;
+  box-shadow:
+    4px 4px 0 var(--paper-border),
+    8px 8px 0 var(--ink);
+}
+
+[data-retro='true'] :is(.writing, .about, .board-base) {
+  background-color: var(--paper);
+}
+[data-retro='true'] :is(.security, .security-web, .vuln-tags span, .postage) {
+  background-color: var(--mint);
+}
+[data-retro='true']
+  :is(
+    .portrait,
+    .shuffle-button,
+    .writing-feature,
+    .paper-card,
+    .connect-card,
+    .jobs,
+    .security-network,
+    .security-network p,
+    .automation-links > a,
+    .automation-pair
+  ) {
+  background-color: var(--sheet);
+}
+
+[data-retro='true'] .project.unmute {
+  --c: var(--pink);
+}
+[data-retro='true'] .project.rag {
+  --c: var(--blue);
+}
+[data-retro='true'] .project.noteesta {
+  --c: var(--yellow);
+}
+[data-retro='true'] .project.automation {
+  --c: var(--mint);
+}
+
+[data-retro='true'] :is(.top nav a, .menu-paper nav a):nth-child(5) {
+  background: var(--blue);
+}

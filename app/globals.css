@@ -1174,7 +1174,7 @@ a:focus-visible {
   .footer {
     display: block;
   }
-  .footer div {
+  .footer > div {
     margin-top: 17px;
   }
   .footer a:first-child {
@@ -2185,8 +2185,9 @@ summary:focus-visible {
   margin-top: 38px;
   padding-top: 22px;
 }
-.footer div {
+.footer > div {
   display: flex;
+  align-items: center;
   gap: 19px;
   flex-wrap: wrap;
 }
@@ -2729,7 +2730,7 @@ summary:focus-visible {
     margin-top: 30px;
     font-size: 9px;
   }
-  .footer div {
+  .footer > div {
     margin-top: 17px;
     gap: 19px;
   }
@@ -2822,14 +2823,6 @@ body {
 .brand span {
   color: var(--ink);
   font-size: inherit;
-}
-.brand:hover .diya-flame,
-.brand:focus-visible .diya-flame {
-  transform: rotate(8deg) scale(1.08);
-  transform-origin: 33px 32px;
-}
-.diya-flame {
-  transition: transform 0.18s ease;
 }
 .desktop-nav {
   display: flex;

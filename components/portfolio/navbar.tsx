@@ -1,5 +1,5 @@
 import { MobileNavigation } from '@/components/interactive/mobile-navigation';
-import { Diya } from '@/components/ui/diya';
+import { EditionSwitch } from '@/components/interactive/edition-switch';
 import { DoodleArrow } from '@/components/ui/doodles';
 import { navItems } from '@/lib/navigation';
 import { analyticsAttributes } from '@/lib/analytics';
@@ -7,18 +7,9 @@ import { analyticsAttributes } from '@/lib/analytics';
 export function Navbar() {
   return (
     <header className="shell top">
-      <a
-        className="brand"
-        href="#top"
-        aria-label="Pradeep Tarakar — home"
-        {...analyticsAttributes('navigation_clicked', {
-          location: 'header_brand',
-          section: 'top',
-          destination: '#top',
-        })}
-      >
-        <Diya />
-      </a>
+      <div className="brand">
+        <EditionSwitch />
+      </div>
       <nav className="desktop-nav" aria-label="Main navigation">
         {navItems.map((item) => (
           <a

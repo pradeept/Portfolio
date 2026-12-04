@@ -1,7 +1,10 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import { Analytics } from '@/components/interactive/analytics';
+import { initializeEdition } from '@/lib/edition';
 import './globals.css';
+import './editions.css';
+import './easter-eggs.css';
 
 const fraunces = localFont({
   src: './fonts/fraunces-latin.woff2',
@@ -43,7 +46,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: initializeEdition }} />
+      </head>
       <body className={`${fraunces.variable} ${caveat.variable} ${dmMono.variable}`}>
         {children}
         <Analytics />

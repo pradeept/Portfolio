@@ -1,3 +1,4 @@
+import { KnockKnockDoor } from '@/components/interactive/knock-knock-door';
 import { DoodleArrow } from '@/components/ui/doodles';
 import { papers } from '@/lib/content';
 import { SectionHead } from '@/components/ui/section-heading';
@@ -19,6 +20,7 @@ export function PaperShelf() {
             </>
           }
         />
+        <KnockKnockDoor />
         <div className="paper-shelf">
           {papers.map((paper) => (
             <article key={paper.number} className="paper-card reveal">
