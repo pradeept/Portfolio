@@ -2,8 +2,10 @@ import type { PostHog } from 'posthog-js';
 
 let clientPromise: Promise<PostHog | null> | undefined;
 
-/** Load once, after hydration; missing configuration leaves analytics disabled. */
+/** Load analytics once in production after hydration. */
 export function getPostHog(): Promise<PostHog | null> {
+  if (process.env.NODE_ENV !== 'production') return Promise.resolve(null);
+
   const token = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
   const host = process.env.NEXT_PUBLIC_POSTHOG_HOST;
   if (!token || !host) return Promise.resolve(null);
@@ -12,6 +14,7 @@ export function getPostHog(): Promise<PostHog | null> {
     .then(({ default: posthog }) => {
       posthog.init(token, {
         api_host: host,
+        ui_host: 'https://us.posthog.com',
         defaults: '2026-01-30',
         capture_pageview: 'history_change',
         capture_pageleave: true,

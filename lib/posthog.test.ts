@@ -11,8 +11,9 @@ vi.mock('posthog-js', () => ({ default: client }));
 beforeEach(() => {
   vi.resetModules();
   vi.clearAllMocks();
+  vi.stubEnv('NODE_ENV', 'production');
   vi.stubEnv('NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN', 'ph_test_portfolio');
-  vi.stubEnv('NEXT_PUBLIC_POSTHOG_HOST', 'https://analytics.example.test');
+  vi.stubEnv('NEXT_PUBLIC_POSTHOG_HOST', 'https://de.pradeept.dev');
 });
 
 afterEach(() => {
@@ -21,6 +22,16 @@ afterEach(() => {
 });
 
 describe('PostHog initialization', () => {
+  it.each(['development', 'test'] as const)(
+    'does not initialize in %s mode',
+    async (environment) => {
+      vi.stubEnv('NODE_ENV', environment);
+      const { getPostHog } = await import('./posthog');
+      expect(await getPostHog()).toBeNull();
+      expect(init).not.toHaveBeenCalled();
+    },
+  );
+
   it.each(['NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN', 'NEXT_PUBLIC_POSTHOG_HOST'])(
     'does not initialize when %s is missing',
     async (variable) => {
@@ -40,7 +51,8 @@ describe('PostHog initialization', () => {
     expect(init).toHaveBeenCalledWith(
       'ph_test_portfolio',
       expect.objectContaining({
-        api_host: 'https://analytics.example.test',
+        api_host: 'https://de.pradeept.dev',
+        ui_host: 'https://us.posthog.com',
         capture_pageview: 'history_change',
         capture_pageleave: true,
         autocapture: false,
@@ -52,7 +64,7 @@ describe('PostHog initialization', () => {
     );
     expect(init.mock.calls[0][1].advanced_disable_feature_flags).not.toBe(true);
     init.mock.calls[0][1].loaded(client);
-    expect(register).toHaveBeenCalledWith({ app: 'portfolio', environment: 'test' });
+    expect(register).toHaveBeenCalledWith({ app: 'portfolio', environment: 'production' });
   });
 
   it('contains initialization failures without breaking the site or retrying on every click', async () => {
