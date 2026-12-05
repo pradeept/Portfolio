@@ -3050,9 +3050,10 @@ body {
 }
 .contact-tabs {
   position: relative;
-  display: flex;
-  gap: 28px;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(225px, 1.25fr) repeat(3, minmax(0, 1fr));
+  max-width: 940px;
+  gap: 23px;
   padding: 20px 5px 15px;
 }
 .contact-tabs::before {
@@ -3066,13 +3067,13 @@ body {
 }
 .contact-tab {
   position: relative;
-  min-width: 180px;
+  min-width: 0;
   min-height: 90px;
   display: flex;
   gap: 12px;
   align-items: center;
   justify-content: center;
-  padding: 15px 20px;
+  padding: 15px clamp(12px, 1.4vw, 20px);
   border: 1px solid var(--ink);
   box-shadow: 5px 6px 0 #5b453a33;
   background: var(--c);
@@ -3103,9 +3104,26 @@ body {
   transform: rotate(0) translateY(-7px);
   box-shadow: 8px 11px 0 #5b453a33;
 }
+.contact-booking {
+  --c: var(--yellow);
+  --turn: -3deg;
+  cursor: pointer;
+  text-align: left;
+}
+.contact-booking-label {
+  display: grid;
+  gap: 4px;
+  line-height: 1;
+}
+.contact-booking > svg {
+  flex-shrink: 0;
+}
+.contact-booking > .doodle-arrow {
+  font-size: 21px;
+}
 .contact-x {
   --c: #e4ddce;
-  --turn: -4deg;
+  --turn: 2deg;
 }
 .contact-email {
   --c: var(--blue);
@@ -3114,6 +3132,63 @@ body {
 .contact-linkedin {
   --c: var(--mint);
   --turn: -2deg;
+}
+
+.booking-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 81;
+  width: min(980px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--ink);
+  background: var(--sheet);
+  box-shadow: 8px 9px 0 #302d2a88;
+}
+.booking-heading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 6px 12px;
+  padding: 16px clamp(14px, 3vw, 25px);
+  border-bottom: 1px solid var(--paper-border);
+  background: var(--yellow);
+}
+.booking-heading h2 {
+  font: 700 clamp(30px, 5vw, 42px)/1.05 var(--serif);
+  letter-spacing: -0.05em;
+  margin: 0 0 6px;
+}
+.booking-heading p {
+  margin: 0;
+}
+.booking-heading button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--ink);
+  background: var(--sheet);
+  cursor: pointer;
+}
+.booking-fallback {
+  justify-self: start;
+  padding-block: 6px;
+  font: 11px/1.4 var(--mono);
+  text-underline-offset: 3px;
+}
+.booking-calendar {
+  padding: clamp(7px, 2vw, 20px);
+}
+.booking-status {
+  margin: 8px;
+  font: 12px/1.5 var(--mono);
 }
 
 @media (max-width: 1023px) {
@@ -3127,6 +3202,13 @@ body {
   }
   .mobile-menu-trigger {
     display: inline-flex;
+  }
+  .contact-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 600px;
+  }
+  .contact-tabs::before {
+    display: none;
   }
 }
 @media (max-width: 860px) {
@@ -3178,18 +3260,22 @@ body {
     margin-bottom: 22px;
   }
   .contact-tabs {
-    gap: 15px;
+    grid-template-columns: 1fr;
+    gap: 20px;
     padding-top: 8px;
   }
-  .contact-tabs::before {
-    display: none;
-  }
   .contact-tab {
-    min-width: min(100%, 225px);
-    width: 100%;
     min-height: 68px;
     justify-content: flex-start;
+    padding-inline: 16px;
     font-size: 25px;
+  }
+  .contact-booking {
+    min-height: 75px;
+  }
+  .contact-booking > .doodle-arrow,
+  .contact-tab > span[aria-hidden='true'] {
+    margin-left: auto;
   }
   .postage {
     opacity: 0.62;
@@ -3217,7 +3303,8 @@ body {
   .tape-strip {
     animation: none !important;
   }
-  .diya-flame {
+  .diya-flame,
+  .contact-tab {
     transition: none;
   }
 }
