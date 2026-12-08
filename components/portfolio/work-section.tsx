@@ -2,6 +2,8 @@ import { DoodleArrow, DoodleTurn } from '@/components/ui/doodles';
 import { projects } from '@/lib/content';
 import { SectionHead } from '@/components/ui/section-heading';
 import { ProjectCard } from '@/components/portfolio/project-card';
+import { analyticsAttributes } from '@/lib/analytics';
+import { githubProfile } from '@/lib/github-contributions';
 
 export function WorkSection() {
   return (
@@ -12,6 +14,21 @@ export function WorkSection() {
         title="Things I"
         accent="made."
         id="work-title"
+        titleNote={
+          <a
+            className="margin-note work-github-note"
+            href={githubProfile}
+            {...analyticsAttributes('profile_clicked', {
+              location: 'work',
+              platform: 'github',
+              destination: githubProfile,
+            })}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub <DoodleArrow />
+          </a>
+        }
         aside={
           <>
             Some tabs became actual things.

@@ -24,7 +24,11 @@ export function getPostHog(): Promise<PostHog | null> {
         person_profiles: 'never',
         // Replay remains subject to the project's recording rules and sampling.
         disable_session_recording: false,
-        session_recording: { maskAllInputs: true },
+        session_recording: {
+          maskAllInputs: true,
+          maskCapturedNetworkRequestFn: (request) =>
+            /(?:^|\/)api\/notes\/?(?:[?#]|$)/.test(request.name) ? null : request,
+        },
         enable_recording_console_log: false,
         disable_surveys: true,
         loaded: (client) => {

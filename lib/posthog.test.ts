@@ -57,12 +57,16 @@ describe('PostHog initialization', () => {
         capture_pageleave: true,
         autocapture: false,
         disable_session_recording: false,
-        session_recording: { maskAllInputs: true },
+        session_recording: expect.objectContaining({ maskAllInputs: true }),
         enable_recording_console_log: false,
         person_profiles: 'never',
       }),
     );
     expect(init.mock.calls[0][1].advanced_disable_feature_flags).not.toBe(true);
+    const maskRequest = init.mock.calls[0][1].session_recording.maskCapturedNetworkRequestFn;
+    expect(maskRequest({ name: 'https://portfolio.test/api/notes' })).toBeNull();
+    expect(maskRequest({ name: '/api/notes?retry=1' })).toBeNull();
+    expect(maskRequest({ name: '/other' })).toEqual({ name: '/other' });
     init.mock.calls[0][1].loaded(client);
     expect(register).toHaveBeenCalledWith({ app: 'portfolio', environment: 'production' });
   });

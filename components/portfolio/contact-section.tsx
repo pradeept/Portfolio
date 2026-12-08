@@ -1,10 +1,17 @@
 import { CollectorPostcard } from '@/components/interactive/collector-postcard';
+import { StickyPost } from '@/components/interactive/sticky-post';
 import { DoodleArrow, DoodleSpark } from '@/components/ui/doodles';
 import { ContactLinks } from '@/components/portfolio/contact-links';
+import { GithubActivity } from '@/components/portfolio/github-activity';
 import { analyticsAttributes } from '@/lib/analytics';
 import { konamiCode, konamiKeys } from '@/lib/konami';
 
 export function ContactSection() {
+  const stickyEndpoint =
+    process.env.SUPABASE_URL?.trim() && process.env.SUPABASE_SECRET_KEY?.trim()
+      ? '/api/notes'
+      : undefined;
+
   return (
     <section className="contact" id="contact" aria-labelledby="contact-title">
       <div className="shell">
@@ -25,6 +32,7 @@ export function ContactSection() {
           </p>
           <ContactLinks />
         </div>
+        <StickyPost endpoint={stickyEndpoint} />
         <footer className="footer mono">
           <span>© 2026 Pradeep Tarakar / still collecting tabs</span>
           <div>
@@ -39,18 +47,6 @@ export function ContactSection() {
               hey@pradeept.dev <DoodleArrow />
             </a>
             <a
-              href="https://github.com/pradeept"
-              {...analyticsAttributes('profile_clicked', {
-                location: 'footer',
-                platform: 'github',
-                destination: 'https://github.com/pradeept',
-              })}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              GitHub <DoodleArrow />
-            </a>
-            <a
               href="#top"
               {...analyticsAttributes('navigation_clicked', {
                 location: 'footer',
@@ -61,19 +57,22 @@ export function ContactSection() {
               Back to top <DoodleArrow direction="up" />
             </a>
           </div>
-          <figure className="arcade-doodle">
-            <figcaption>
-              <DoodleArrow direction="down-left" /> An arcade secret… (type the keys)
-            </figcaption>
-            <span className="arcade-keycaps" aria-hidden="true">
-              {konamiCode.map((key, index) => (
-                <kbd key={`${key}-${index}`}>{konamiKeys[key].glyph}</kbd>
-              ))}
-            </span>
-            <span className="sr-only">
-              {konamiCode.map((key) => konamiKeys[key].label).join(', ')}
-            </span>
-          </figure>
+          <div className="footer-notes">
+            <GithubActivity />
+            <figure className="arcade-doodle">
+              <figcaption>
+                <DoodleArrow direction="down-left" /> An arcade secret… (type the keys)
+              </figcaption>
+              <span className="arcade-keycaps" aria-hidden="true">
+                {konamiCode.map((key, index) => (
+                  <kbd key={`${key}-${index}`}>{konamiKeys[key].glyph}</kbd>
+                ))}
+              </span>
+              <span className="sr-only">
+                {konamiCode.map((key) => konamiKeys[key].label).join(', ')}
+              </span>
+            </figure>
+          </div>
         </footer>
       </div>
     </section>
